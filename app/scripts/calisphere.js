@@ -224,27 +224,27 @@ var on_ready_handler = function() {
   // send google analytics on pjax pages 
   /* globals ga: false, _paq: false */
   /* jshint latedef: false */
-  // if (typeof _paq !== 'undefined') {
-  //   _paq.push(['setCustomUrl', window.location.href]);
-  //   _paq.push(['setDocumentTitle', document.title]);
-  //   _paq.push(['trackPageView', document.title, get_cali_ga_dimensions()]);
-  //   _paq.push(['enableLinkTracking']);
-  // }
-  // if (typeof ga !== 'undefined') {
-  //   var dimensions = get_cali_ga_dimensions();
-  //   ga('caliga.set', 'location', window.location.href);
-  //   ga('caliga.send', 'pageview', dimensions);
+  if (typeof _paq !== 'undefined') {
+    _paq.push(['setCustomUrl', window.location.href]);
+    _paq.push(['setDocumentTitle', document.title]);
+    _paq.push(['trackPageView', document.title, get_cali_ga_dimensions()]);
+    _paq.push(['enableLinkTracking']);
+  }
+  if (typeof ga !== 'undefined') {
+    var dimensions = get_cali_ga_dimensions();
+    ga('caliga.set', 'location', window.location.href);
+    ga('caliga.send', 'pageview', dimensions);
 
-  //   var inst_ga_code = $('[data-ga-code]').data('ga-code');
-  //   if (inst_ga_code) {
-  //     var inst_tracker_name = inst_ga_code.replace(/-/g,'x');
-  //     ga('create', inst_ga_code, 'auto', {'name': inst_tracker_name});
-  //     ga(inst_tracker_name + '.set', 'anonymizeIp', true);
-  //     ga(inst_tracker_name + '.set', 'location', window.location.href);
-  //     var inst_dimensions = get_inst_ga_dimensions();
-  //     ga( inst_tracker_name + '.send', 'pageview', inst_dimensions);
-  //   }
-  // }
+    var inst_ga_code = $('[data-ga-code]').data('ga-code');
+    if (inst_ga_code) {
+      var inst_tracker_name = inst_ga_code.replace(/-/g,'x');
+      ga('create', inst_ga_code, 'auto', {'name': inst_tracker_name});
+      ga(inst_tracker_name + '.set', 'anonymizeIp', true);
+      ga(inst_tracker_name + '.set', 'location', window.location.href);
+      var inst_dimensions = get_inst_ga_dimensions();
+      ga( inst_tracker_name + '.send', 'pageview', inst_dimensions);
+    }
+  }
 
   // **Collection Title Search**
 
